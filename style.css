@@ -118,3 +118,9 @@ footer{background:var(--black);color:#fff;padding:36px 0 28px}footer a{color:var
 .plan .price{font:700 2.6rem var(--head);margin:0 0 .5rem}.plan .price small{font-size:1.05rem;font-weight:500;display:block}
 .plan label{font-weight:700}.plan input{font:inherit;width:9em;padding:8px;border:2px solid var(--line);margin:4px 0 8px}
 .plan output{font-weight:700;margin-bottom:1rem}.plan .pay{margin-top:auto}
+
+.subform{max-width:640px}.subform label{display:block;font-weight:700;margin:0 0 14px}
+.subform input:not([type=radio]):not([type=checkbox]){display:block;width:100%;box-sizing:border-box;font:inherit;padding:10px;border:2px solid var(--line);margin-top:4px}
+.subform .pick{font-weight:400;margin-bottom:8px}.subform fieldset{border:0;padding:0;margin:0 0 18px}.subform legend{font-weight:700;margin-bottom:8px}
+.subform .ban{margin-bottom:28px}.subform button{cursor:pointer}
+@media print{.top,.bar,.banner,.stripe,footer,#formmsg,#formgo,#locate,#locmsg{display:none!important}section{padding:0}.subform [data-if][hidden]{display:block!important}}
