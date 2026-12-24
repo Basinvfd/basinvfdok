@@ -1,5 +1,5 @@
-// Finished forms are emailed to the chief by FormSubmit. The address must be activated once from that inbox.
-var SEND_TO="https://formsubmit.co/ajax/chief@basinvfdok.org";
+// Finished forms are emailed to the chief by a Google Apps Script in the department's Google account.
+var SEND_TO="https://script.google.com/macros/s/AKfycbwM0rhRXDRxDmmQ96w_8kuEuk8pkTIveXz8g-kF9O1prHVUcHPl4xQ8Xa6_tuDxTG1_/exec";
 (function(){
 var f=document.getElementById("subform");if(!f)return;
 var msg=document.getElementById("formmsg"),go=document.getElementById("formgo");
@@ -46,8 +46,8 @@ f.addEventListener("submit",function(e){
  var body=new FormData(f),data=Object.fromEntries(body);
  go.disabled=true;msg.textContent="Sending.";
  function done(sent,why){msg.textContent="";go.disabled=false;f.hidden=sent;payStep(data,sent,why);next.scrollIntoView()}
- var stop=new AbortController();setTimeout(function(){stop.abort()},20000);
- fetch(SEND_TO,{method:"POST",headers:{Accept:"application/json"},body:body,signal:stop.signal})
+ var stop=new AbortController();setTimeout(function(){stop.abort()},30000);
+ fetch(SEND_TO,{method:"POST",body:new URLSearchParams(body),signal:stop.signal})
  .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==="false")throw new Error(j.message||"The email service returned error "+r.status)},function(){throw new Error("The email service returned error "+r.status)})})
  .then(function(){done(true)},function(e){done(false,e.name==="AbortError"?"The email service did not answer":e.message)});
 });
