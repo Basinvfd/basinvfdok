@@ -46,8 +46,9 @@ f.addEventListener("submit",function(e){
  var body=new FormData(f),data=Object.fromEntries(body);
  go.disabled=true;msg.textContent="Sending.";
  function done(sent,why){msg.textContent="";go.disabled=false;f.hidden=sent;payStep(data,sent,why);next.scrollIntoView()}
- fetch(SEND_TO,{method:"POST",headers:{Accept:"application/json"},body:body})
+ var stop=new AbortController();setTimeout(function(){stop.abort()},20000);
+ fetch(SEND_TO,{method:"POST",headers:{Accept:"application/json"},body:body,signal:stop.signal})
  .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==="false")throw new Error(j.message||"The email service returned error "+r.status)},function(){throw new Error("The email service returned error "+r.status)})})
- .then(function(){done(true)},function(e){done(false,e.message)});
+ .then(function(){done(true)},function(e){done(false,e.name==="AbortError"?"The email service did not answer":e.message)});
 });
 })();
