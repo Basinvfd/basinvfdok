@@ -9,10 +9,11 @@ var names={noncommercial:"Non-commercial",commercial:"Commercial",rvpark:"RV par
 if(names[wanted])f.querySelector('[name="type"][value="'+names[wanted]+'"]').checked=true;
 function add(tag,text){var el=document.createElement(tag);el.textContent=text;next.appendChild(el);return el}
 // What to show after the form: the matching payment page, or Indian Electric for monthly payers.
-function payStep(data,sent){
+function payStep(data,sent,why){
  next.textContent="";next.hidden=false;
  add("h2",sent?"Your form was sent":"Your form was not sent");
  if(!sent){
+  add("p","Reason: "+why);
   add("p","Print the form and mail it to P.O. Box 683, Mannford, OK 74044, or call 918-865-3488. You can still pay below.");
   var pr=add("button","Print form");pr.type="button";pr.className="btn";pr.onclick=function(){window.print()};
  }
@@ -44,9 +45,9 @@ f.addEventListener("submit",function(e){
  e.preventDefault();
  var body=new FormData(f),data=Object.fromEntries(body);
  go.disabled=true;msg.textContent="Sending.";
- function done(sent){msg.textContent="";go.disabled=false;f.hidden=sent;payStep(data,sent);next.scrollIntoView()}
+ function done(sent,why){msg.textContent="";go.disabled=false;f.hidden=sent;payStep(data,sent,why);next.scrollIntoView()}
  fetch(SEND_TO,{method:"POST",headers:{Accept:"application/json"},body:body})
- .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==="false")throw 0})})
- .then(function(){done(true)},function(){done(false)});
+ .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==="false")throw new Error(j.message||"The email service returned error "+r.status)},function(){throw new Error("The email service returned error "+r.status)})})
+ .then(function(){done(true)},function(e){done(false,e.message)});
 });
 })();
