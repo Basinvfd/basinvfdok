@@ -1,9 +1,9 @@
 // Paste each secure checkout link between the quotes. An empty link shows the phone message.
-var PAY={noncommercial:"",commercial:"",rvpark:""};
+var PAY={noncommercial:"",commercial:"",rvpark:"",donate:""};
 (function(){
 Object.keys(PAY).forEach(function(k){
  var box=document.querySelector('[data-pay="'+k+'"]');if(!box||PAY[k].indexOf("https://")!==0)return;
- var a=document.createElement("a");a.className="btn";a.href=PAY[k];a.target="_blank";a.rel="noopener";a.textContent="Pay online";
+ var a=document.createElement("a");a.className="btn";a.href=PAY[k];a.target="_blank";a.rel="noopener";a.textContent=k==="donate"?"Donate":"Pay online";
  box.textContent="";box.appendChild(a);
 });
 var spots=document.getElementById("spots"),out=document.getElementById("rvtotal");if(!spots)return;
