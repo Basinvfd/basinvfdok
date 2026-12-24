@@ -1,10 +1,27 @@
-// Where finished forms are sent. Leave empty until the department chooses an email form service.
-var SEND_TO="";
+// Finished forms are emailed to the chief by FormSubmit. The address must be activated once from that inbox.
+var SEND_TO="https://formsubmit.co/ajax/chief@basinvfdok.org";
 (function(){
 var f=document.getElementById("subform");if(!f)return;
 var msg=document.getElementById("formmsg"),go=document.getElementById("formgo");
-var printNote="Online sending is not turned on yet. Print the completed form and bring it to the station, or mail it to P.O. Box 683, Mannford, OK 74044.";
-if(!SEND_TO){go.textContent="Print form";msg.textContent=printNote;}
+var next=document.getElementById("paynext");
+var wanted=new URLSearchParams(location.search).get("type");
+var names={noncommercial:"Non-commercial",commercial:"Commercial",rvpark:"RV park"};
+if(names[wanted])f.querySelector('[name="type"][value="'+names[wanted]+'"]').checked=true;
+function add(tag,text){var el=document.createElement(tag);el.textContent=text;next.appendChild(el);return el}
+// What to show after the form: the matching payment page, or Indian Electric for monthly payers.
+function payStep(data,sent){
+ next.textContent="";next.hidden=false;
+ add("h2",sent?"Your form was sent":"Your form was not sent");
+ if(!sent){
+  add("p","Print the form and mail it to P.O. Box 683, Mannford, OK 74044, or call 918-865-3488. You can still pay below.");
+  var pr=add("button","Print form");pr.type="button";pr.className="btn";pr.onclick=function(){window.print()};
+ }
+ if(data.payment&&data.payment.indexOf("Monthly")===0){add("p","To pay monthly, contact Indian Electric and ask them to add the fire subscription to your account. There is nothing to pay here.");return}
+ var key=Object.keys(names).filter(function(k){return names[k]===data.type})[0];
+ if(data.type==="RV park")add("p","Enter $"+(225+5*Number(data.rv_spots)).toLocaleString("en-US")+" as the amount on the payment page.");
+ add("p","This payment renews automatically every year until you cancel.");
+ var a=add("a","Continue to payment");a.className="btn";a.href=PAY[key];
+}
 function update(){
  f.querySelectorAll("[data-if]").forEach(function(box){
   var p=box.getAttribute("data-if").split(":"),picked=f.querySelector('[name="'+p[0]+'"]:checked');
@@ -25,12 +42,11 @@ document.getElementById("locate").onclick=function(){
 };
 f.addEventListener("submit",function(e){
  e.preventDefault();
- if(!SEND_TO){window.print();return}
+ var body=new FormData(f),data=Object.fromEntries(body);
  go.disabled=true;msg.textContent="Sending.";
- fetch(SEND_TO,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)})
+ function done(sent){msg.textContent="";go.disabled=false;f.hidden=sent;payStep(data,sent);next.scrollIntoView()}
+ fetch(SEND_TO,{method:"POST",headers:{Accept:"application/json"},body:body})
  .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==="false")throw 0})})
- .then(function(){f.reset();update();msg.textContent="Your form was sent."})
- .catch(function(){msg.textContent="Your form was not sent. Print it, or call 918-865-3488."})
- .then(function(){go.disabled=false});
+ .then(function(){done(true)},function(){done(false)});
 });
 })();

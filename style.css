@@ -157,3 +157,4 @@ section.donate{background:#fff;text-align:center}.donate p{margin-left:auto;marg
 .iso{display:inline-flex;align-items:center;gap:12px;border:2px solid var(--gold);padding:6px 16px 6px 6px;margin:0 0 18px;color:#fff;text-decoration:none;font:500 1.1rem var(--head)}
 .iso b,.isobox b{display:grid;place-items:center;background:var(--gold);color:var(--black);font:700 2rem/1 var(--head);width:48px;height:48px;flex:none}
 .isobox{display:flex;gap:24px;align-items:center}.isobox b{width:104px;height:104px;font-size:4.5rem}.isobox h2,.isobox p{margin-bottom:.4rem}
+#paynext[hidden]{display:none}@media print{#paynext{display:none!important}}
