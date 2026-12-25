@@ -201,3 +201,6 @@ section.donate.band{background:var(--red);color:#fff;border-top:6px solid var(--
 .rates::after{background:linear-gradient(90deg,#fffe,#fffc 40%,#fff0 70%)}
 .rates b{color:var(--red)}
 @media(max-width:800px){.rates::after{background:#fffc}}
+/* crew photo shows everyone, uncropped */
+.crew>img{height:auto;min-height:0;aspect-ratio:16/9;align-self:center}
+@media(max-width:800px){.crew>img{aspect-ratio:16/9}}
