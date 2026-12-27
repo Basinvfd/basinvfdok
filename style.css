@@ -204,3 +204,7 @@ section.donate.band{background:var(--red);color:#fff;border-top:6px solid var(--
 /* crew photo shows everyone, uncropped */
 .crew>img{height:auto;min-height:0;aspect-ratio:16/9;align-self:center}
 @media(max-width:800px){.crew>img{aspect-ratio:16/9}}
+/* yearly call count beside the ISO rating */
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.badges .iso[hidden]{display:none}
+#calls b{width:auto;min-width:36px;padding:0 6px}
