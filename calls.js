@@ -7,5 +7,11 @@
   box.querySelector("b").textContent=d.calls;
   box.querySelector("span").textContent="calls run in "+d.year;
   box.hidden=false;
+  var old=document.getElementById("lastcalls");
+  if(old&&typeof d.last==="number"){
+   old.querySelector("b").textContent=d.last;
+   old.querySelector("span").textContent="calls run in "+(d.year-1);
+   old.hidden=false;
+  }
  }).catch(function(){});  // if it cannot be reached, the box stays hidden
 })();
