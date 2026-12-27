@@ -208,3 +208,5 @@ section.donate.band{background:var(--red);color:#fff;border-top:6px solid var(--
 .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .badges .iso[hidden]{display:none}
 #calls b,#lastcalls b{width:auto;min-width:36px;padding:0 6px}
+.badges{margin-bottom:12px}
+.lead .badges .iso{margin:0}
