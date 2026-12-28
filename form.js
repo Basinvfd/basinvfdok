@@ -13,6 +13,7 @@ if(names[wanted]){
 }else if(!document.querySelector(".page"))location.replace("subscriptions.html");
 function add(tag,text){var el=document.createElement(tag);el.textContent=text;next.appendChild(el);return el}
 function button(text,cls,act){var b=add("button",text);b.type="button";b.className=cls;b.onclick=act;return b}
+function rvTotal(n){return (225+5*Number(n)).toLocaleString("en-US")}
 function keyOf(type){return Object.keys(names).filter(function(k){return names[k]===type})[0]}
 function show(){next.hidden=false;next.textContent="";f.hidden=true}
 // Non-commercial subscribers choose how to pay once the form is filled out.
@@ -39,10 +40,11 @@ function result(data,sent,why){
  if(iec){
   add("p","You are not covered until IEC sends us the verification list.");
   add("p","Contact Indian Electric and ask them to add the fire subscription to your account. There is nothing to pay here.");
+ }else if(data.type==="RV park"){
+  add("p",(sent?"We will email your Square invoice to "+data.email+". ":"Once we have your form, we will email you a Square invoice. ")+"Your total is $"+rvTotal(data.rv_spots)+" per year. There is nothing to pay here.");
  }else{
-  if(data.type==="RV park")add("p","Enter $"+(225+5*Number(data.rv_spots)).toLocaleString("en-US")+" as the amount on the payment page.");
   add("p","This payment renews automatically every year until you cancel.");
-  var go2=sent&&data.type!=="RV park";
+  var go2=sent;
   if(go2){add("p","Taking you to Square to pay.");setTimeout(function(){location.href=PAY[key]},2000)}
   var a=add("a",go2?"Go to payment now":"Continue to payment");a.className="btn";a.href=PAY[key];
  }
@@ -78,6 +80,7 @@ document.getElementById("locate").onclick=function(){
 f.addEventListener("submit",function(e){
  e.preventDefault();
  if(f.querySelector('[name="type"]:checked').value==="Non-commercial")choose();
+ else if(f.querySelector('[name="type"]:checked').value==="RV park")send("SEND A SQUARE INVOICE for $"+rvTotal(f.elements.rv_spots.value)+" per year");
  else send("Pay now through Square (check Square for the payment)");
 });
 })();
