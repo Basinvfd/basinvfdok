@@ -225,3 +225,50 @@ section.donate.band{background:var(--red);color:#fff;border-top:6px solid var(--
 .officers img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;margin-bottom:10px}
 .officers b{display:block;font:700 1.35rem/1.2 var(--head)}
 .officers span{display:block;color:var(--red)}
+/* ---- navy and red department layout ---- */
+:root{--black:#14233f}
+.bar{background:var(--black);color:#fff;border-bottom:4px solid var(--red)}
+.brand,.menu>li>a,.menu>li>button{color:#fff}
+@media(max-width:900px){.menu{background:var(--black)}.drop{background:#fff}.drop a{color:var(--ink)}}
+.hero{position:relative;background:var(--black);color:#fff;min-height:440px;display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14233fe6,#14233f99 45%,#14233f00 80%),linear-gradient(#14233f00 55%,#14233fb3)}
+.hero>.w{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:28px;padding-top:48px;padding-bottom:48px}
+.hero .seal{width:150px;flex:none}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.4rem);margin:0 0 .4rem}.hero p{font-size:1.25rem}
+.hero .acts,.about .acts{margin:0;justify-content:flex-start}
+.btn.light{background:#fff;color:var(--black);border-color:#fff}
+.quick{background:var(--red)}
+.quick .w{display:grid;grid-template-columns:repeat(4,1fr);padding:0 24px}
+.quick a{color:#fff;text-decoration:none;text-align:center;padding:18px 10px;border-left:1px solid #ffffff55}
+.quick a:last-child{border-right:1px solid #ffffff55}
+.quick a:hover{background:var(--black)}
+.quick b{display:block;font:700 1.4rem/1.2 var(--head)}.quick span{display:block;font-size:.95rem;line-height:1.3}
+.title{text-align:center;margin:0 0 24px}
+.title::after{content:"";display:block;width:64px;height:4px;background:var(--red);margin:10px auto 0}
+.title.left{text-align:left}.title.left::after{margin-left:0}
+.today{background:var(--smoke);padding:40px 0 16px}
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.about>img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.rating{display:inline-flex;align-items:center;gap:12px;color:var(--black);text-decoration:none;font-weight:700;margin-bottom:20px}
+.rating b{display:grid;place-items:center;width:52px;height:52px;background:var(--black);color:#fff;font:700 1.9rem var(--head);border-bottom:4px solid var(--red)}
+.types{background:var(--black);color:#fff;padding:44px 0}
+.types li{background:#ffffff12;border-top-color:var(--red)}.types b{color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.more{margin:18px auto 0;text-align:center}
+.support{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.support>div{background:#fff;border-top:5px solid var(--black);padding:28px}
+.support>.donate{border-top-color:var(--red)}
+footer h3{color:#fff}
+@media(max-width:800px){.hero>.w{flex-direction:column;align-items:flex-start;gap:12px}.hero .seal{width:96px}.hero::after{background:linear-gradient(#14233f66,#14233fe6)}
+.quick .w{grid-template-columns:1fr 1fr;padding:0}.quick a{border:1px solid #ffffff33}.quick a:last-child{border-right:1px solid #ffffff33}
+.about,.support,.gallery{grid-template-columns:1fr}.about{gap:24px}}
+.about .btn.alt{color:var(--black);border-color:var(--black)}
+.article{max-width:900px;padding-top:36px;padding-bottom:44px}
+.article h1{color:var(--red);font-size:clamp(2rem,4vw,2.9rem);margin:0 0 20px;text-align:left}
+.article .lead-photo{width:100%;aspect-ratio:21/10;object-fit:cover;object-position:50% 62%;border:1px solid var(--line);padding:6px;margin-bottom:28px}
+.article .patch{float:right;width:220px;margin:0 0 16px 32px}
+.article h2{font-size:1.5rem;margin:22px 0 4px}.article p{margin:0 0 10px}
+.article .acts{justify-content:flex-start;clear:both;margin-top:24px}
+@media(max-width:600px){.article .patch{float:none;display:block;width:150px;margin:0 auto 18px}}
