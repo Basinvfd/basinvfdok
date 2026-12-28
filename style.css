@@ -217,3 +217,5 @@ section.donate.band{background:var(--red);color:#fff;border-top:6px solid var(--
 .types ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin:0;padding:0}
 .types li{width:180px;max-width:calc(50% - 5px);text-align:center;background:var(--smoke);border-top:4px solid var(--gold);padding:10px 8px;line-height:1.25}
 .types b{display:block;font:700 2.2rem/1.2 var(--head);color:var(--red)}
+#paynext h3{margin:18px 0 4px}
+.subform label[hidden]{display:none}

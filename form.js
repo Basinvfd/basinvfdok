@@ -2,26 +2,60 @@
 var SEND_TO="https://script.google.com/macros/s/AKfycbwM0rhRXDRxDmmQ96w_8kuEuk8pkTIveXz8g-kF9O1prHVUcHPl4xQ8Xa6_tuDxTG1_/exec";
 (function(){
 var f=document.getElementById("subform");if(!f)return;
-var msg=document.getElementById("formmsg"),go=document.getElementById("formgo");
 var next=document.getElementById("paynext");
 var wanted=new URLSearchParams(location.search).get("type");
 var names={noncommercial:"Non-commercial",commercial:"Commercial",rvpark:"RV park"};
-if(names[wanted])f.querySelector('[name="type"][value="'+names[wanted]+'"]').checked=true;
+if(names[wanted]){
+ var picked=f.querySelector('[name="type"][value="'+names[wanted]+'"]');picked.checked=true;
+ f.querySelectorAll('[name="type"]').forEach(function(i){if(i!==picked)i.closest("label").hidden=true});
+ var other=document.createElement("a");other.href="subscriptions.html";other.textContent="Choose a different subscription";
+ picked.closest("fieldset").appendChild(other);
+}else if(!document.querySelector(".page"))location.replace("subscriptions.html");
 function add(tag,text){var el=document.createElement(tag);el.textContent=text;next.appendChild(el);return el}
-// What to show after the form: the matching payment page, or Indian Electric for monthly payers.
-function payStep(data,sent,why){
- next.textContent="";next.hidden=false;
+function button(text,cls,act){var b=add("button",text);b.type="button";b.className=cls;b.onclick=act;return b}
+function keyOf(type){return Object.keys(names).filter(function(k){return names[k]===type})[0]}
+function show(){next.hidden=false;next.textContent="";f.hidden=true}
+// Non-commercial subscribers choose how to pay once the form is filled out.
+function choose(){
+ show();add("h2","How will you pay?");
+ add("h3","Through Indian Electric (IEC), monthly");
+ add("p","You are not covered until IEC sends us the verification list. Contact IEC to have the subscription added to your account.");
+ button("Pay through IEC","btn",function(){send("Monthly through IEC. NOT covered until IEC sends the verification list.")});
+ add("h3","Pay now, $150 per year");
+ add("p","Pay online through Square. It renews automatically every year until you cancel.");
+ button("Pay now","btn",function(){send("Pay now through Square (check Square for the payment)")});
+ add("p","");button("Go back to the form","btn alt",function(){next.hidden=true;f.hidden=false});
+ next.scrollIntoView();
+}
+function result(data,sent,why){
+ show();f.hidden=sent;
+ var iec=data.payment.indexOf("IEC")>-1,key=keyOf(data.type);
  add("h2",sent?"Your form was sent":"Your form was not sent");
  if(!sent){
   add("p","Reason: "+why);
-  add("p","Print the form and mail it to P.O. Box 683, Mannford, OK 74044, or call 918-865-3488. You can still pay below.");
-  var pr=add("button","Print form");pr.type="button";pr.className="btn";pr.onclick=function(){window.print()};
+  add("p","Print the form and mail it to P.O. Box 683, Mannford, OK 74044, or call 918-865-3488.");
+  f.hidden=false;button("Print form","btn",function(){window.print()});
  }
- if(data.payment&&data.payment.indexOf("Monthly")===0){add("p","To pay monthly, contact Indian Electric and ask them to add the fire subscription to your account. There is nothing to pay here.");return}
- var key=Object.keys(names).filter(function(k){return names[k]===data.type})[0];
- if(data.type==="RV park")add("p","Enter $"+(225+5*Number(data.rv_spots)).toLocaleString("en-US")+" as the amount on the payment page.");
- add("p","This payment renews automatically every year until you cancel.");
- var a=add("a","Continue to payment");a.className="btn";a.href=PAY[key];
+ if(iec){
+  add("p","You are not covered until IEC sends us the verification list.");
+  add("p","Contact Indian Electric and ask them to add the fire subscription to your account. There is nothing to pay here.");
+ }else{
+  if(data.type==="RV park")add("p","Enter $"+(225+5*Number(data.rv_spots)).toLocaleString("en-US")+" as the amount on the payment page.");
+  add("p","This payment renews automatically every year until you cancel.");
+  var go2=sent&&data.type!=="RV park";
+  if(go2){add("p","Taking you to Square to pay.");setTimeout(function(){location.href=PAY[key]},2000)}
+  var a=add("a",go2?"Go to payment now":"Continue to payment");a.className="btn";a.href=PAY[key];
+ }
+ next.scrollIntoView();
+}
+function send(payment){
+ f.elements.payment.value=payment;
+ var body=new FormData(f),data=Object.fromEntries(body);
+ show();add("h2","Sending your form.");next.scrollIntoView();
+ var stop=new AbortController();setTimeout(function(){stop.abort()},30000);
+ fetch(SEND_TO,{method:"POST",body:new URLSearchParams(body),signal:stop.signal})
+ .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==="false")throw new Error(j.message||"The email service returned error "+r.status)},function(){throw new Error("The email service returned error "+r.status)})})
+ .then(function(){result(data,true)},function(e){result(data,false,e.name==="AbortError"?"The email service did not answer":e.message)});
 }
 function update(){
  f.querySelectorAll("[data-if]").forEach(function(box){
@@ -43,12 +77,7 @@ document.getElementById("locate").onclick=function(){
 };
 f.addEventListener("submit",function(e){
  e.preventDefault();
- var body=new FormData(f),data=Object.fromEntries(body);
- go.disabled=true;msg.textContent="Sending.";
- function done(sent,why){msg.textContent="";go.disabled=false;f.hidden=sent;payStep(data,sent,why);next.scrollIntoView()}
- var stop=new AbortController();setTimeout(function(){stop.abort()},30000);
- fetch(SEND_TO,{method:"POST",body:new URLSearchParams(body),signal:stop.signal})
- .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)==="false")throw new Error(j.message||"The email service returned error "+r.status)},function(){throw new Error("The email service returned error "+r.status)})})
- .then(function(){done(true)},function(e){done(false,e.name==="AbortError"?"The email service did not answer":e.message)});
+ if(f.querySelector('[name="type"]:checked').value==="Non-commercial")choose();
+ else send("Pay now through Square (check Square for the payment)");
 });
 })();
