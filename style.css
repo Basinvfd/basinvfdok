@@ -210,3 +210,10 @@ section.donate.band{background:var(--red);color:#fff;border-top:6px solid var(--
 #calls b,#lastcalls b{width:auto;min-width:36px;padding:0 6px}
 .badges{margin-bottom:12px}
 .lead .badges .iso{margin:0}
+/* calls by type */
+.types{padding:28px 0 34px}
+.types .w+.w{margin-top:24px}
+.types h2{text-align:center;margin:0 0 14px}
+.types ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin:0;padding:0}
+.types li{width:180px;max-width:calc(50% - 5px);text-align:center;background:var(--smoke);border-top:4px solid var(--gold);padding:10px 8px;line-height:1.25}
+.types b{display:block;font:700 2.2rem/1.2 var(--head);color:var(--red)}
