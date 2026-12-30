@@ -1,7 +1,7 @@
 // Shows the year's calls, total and by type. The Google script sends numbers only.
 (function(){
  var wrap=document.getElementById("types"); if(!wrap||!window.fetch)return;
- fetch("https://script.google.com/macros/s/AKfycbypRrrX4FlJ_qrVBSWJ5J2zDhBlFLuoUFpjEcrEq4Z6_EAwQrMr_TShD4LgjkKhZQxbZA/exec")
+ fetch("https://script.google.com/macros/s/AKfycbx1A1ogYg2N5OigIVO2ai9zKqkOHCubm8xotnpWi5ZDk9-othUhHOcwg5sRk9vmUnDk/exec")
  .then(function(r){return r.json()}).then(function(d){
   [[d.year,d.calls,d.types],[d.year-1,d.last,d.lastTypes]].forEach(function(y){
    if(typeof y[1]!=="number")return;
