@@ -34,9 +34,11 @@ function show(o,al){
  else if(watch){level="high";head="Fire Weather Watch"+span(watch);note="Dangerous fire conditions are possible. Hold off on burning."}
  else if(o&&rh<20){level="red";head="Extreme fire weather";note="Very dry air. Fire can behave wildly and throw spot fires. Do not burn."}
  else if(o&&(rh<=35||top>20)){level="high";head="Elevated fire weather";note="Dry air or strong wind. Fires can spread fast and be hard to control."}
+ else if(o&&al&&(rh<=50||top>=15)){level="mod";head="Use caution outdoors";note="Conditions can carry a fire. Watch any flame and check for a burn ban."}
  else if(o&&al){level="ok";head="No fire weather warning right now";note="Dry grass can still burn. Check for a burn ban first."}
  else if(o){head="Warnings could not be checked"}
  box.setAttribute("data-level",level);
+ $("nowlevel").textContent={ok:"Low",mod:"Moderate",high:"High",red:"Extreme"}[level]||"Unknown";
  $("nowhead").textContent=head;$("nownote").textContent=note;
  $("nowrh").textContent=o?rh+"%":"--";
  $("nowwind").textContent=o?wind+" mph":"--";
@@ -45,7 +47,7 @@ function show(o,al){
  $("nowtime").textContent=o?"Reading from "+when(o.p.timestamp)+" at National Weather Service station "+o.id+".":"";
 }
 var busy=false,last=0,blocked=false;
-function preview(){$("nowhead").textContent="Live readings appear on your own web address";$("nownote").textContent="This preview cannot reach the National Weather Service."}
+function preview(){$("nowlevel").textContent="Unknown";$("nowhead").textContent="Live readings appear on your own web address";$("nownote").textContent="This preview cannot reach the National Weather Service."}
 function load(){if(busy)return;busy=true;last=Date.now();Promise.all([observation(),alerts()]).then(function(r){show(r[0],r[1]);if(blocked)preview()}).finally(function(){busy=false})}
 document.addEventListener("securitypolicyviolation",function(e){if(e.blockedURI.indexOf("weather.gov")>-1){blocked=true;preview()}});
 load();setInterval(load,600000);
